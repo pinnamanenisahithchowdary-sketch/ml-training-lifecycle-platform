@@ -1,5 +1,7 @@
 # ML Training and Lifecycle Platform
 
+[![CI](https://github.com/pinnamanenisahithchowdary-sketch/ml-training-lifecycle-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/pinnamanenisahithchowdary-sketch/ml-training-lifecycle-platform/actions/workflows/ci.yml)
+
 A from-scratch portfolio implementation of an ML training and lifecycle
 platform by **Sahith Chowdary Pinnamaneni** (AI Software Engineer at Plaid;
 previously Software Development Engineer at Goldman Sachs), built around the
