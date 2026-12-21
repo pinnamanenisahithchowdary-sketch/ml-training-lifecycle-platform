@@ -2,10 +2,21 @@
 
 [![CI](https://github.com/pinnamanenisahithchowdary-sketch/ml-training-lifecycle-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/pinnamanenisahithchowdary-sketch/ml-training-lifecycle-platform/actions/workflows/ci.yml)
 
-A from-scratch portfolio implementation of an ML training and lifecycle
-platform by **Sahith Chowdary Pinnamaneni** (AI Software Engineer at Plaid;
-previously Software Development Engineer at Goldman Sachs), built around the
-tools in that stack: Python, PyTorch, Spark, Airflow, MLflow, DVC, and AWS.
+**Product problem:** Model work is hard to trust when teams cannot reproduce
+which data, code, parameters, and evaluation results produced a model version.
+That makes validation, release decisions, and rollback harder than they
+should be.
+
+**What I built:** A from-scratch portfolio implementation by
+**Sahith Chowdary Pinnamaneni** (AI Software Engineer at Plaid; previously
+Software Development Engineer at Goldman Sachs) of an ML training and
+lifecycle platform covering dataset preparation, validation, training,
+experiment tracking, model versioning, evaluation, deployment, and monitoring.
+
+**Impact in this implementation:** Every run records a dataset fingerprint,
+seeded data splits, metrics, and model metadata, so a version can be traced
+back to its inputs and promoted through stages with evidence. Technologies
+come last: Python, PyTorch, Spark, Airflow, MLflow, DVC, and AWS.
 
 ## Honest scope
 
