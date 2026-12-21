@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.ml_lifecycle/
+mlruns/
+.pytest_cache/
+.DS_Store
+# DVC-tracked data/models are referenced by .dvc pointer files, not committed
+/data/*.csv
+/models/

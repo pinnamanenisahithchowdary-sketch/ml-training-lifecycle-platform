@@ -1,0 +1,25 @@
+# App runs the stdlib demo; the MLflow server is an optional profile:
+#   docker compose up app
+#   docker compose --profile mlflow up   # adds a local MLflow tracking UI
+services:
+  app:
+    build: .
+    command: ["demo", "--registry-dir", "/data/registry"]
+    volumes:
+      - lifecycle-data:/data
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.14.1
+    profiles: ["mlflow"]
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow
+
+volumes:
+  lifecycle-data:
+  mlflow-data:

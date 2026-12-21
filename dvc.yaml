@@ -1,0 +1,17 @@
+# Example DVC pipeline (optional; DVC is not required to run the core).
+# In a real project the dataset and registered model would be DVC-tracked
+# (e.g. `dvc add data/train.csv`) with an S3 remote (`dvc remote add -d
+# storage s3://<bucket>/dvc`), so data + code + params reproduce a run.
+stages:
+  train:
+    cmd: python -m ml_lifecycle train --data data/train.csv
+    deps:
+      - ml_lifecycle
+      - data/train.csv
+    params:
+      - seed
+    outs:
+      - .ml_lifecycle/registry
+    metrics:
+      - metrics.json:
+          cache: false

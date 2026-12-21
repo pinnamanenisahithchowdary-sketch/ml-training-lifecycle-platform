@@ -1,0 +1,3 @@
+# Core: Python standard library only — nothing to install.
+# Optional integrations live in requirements-optional.txt and are
+# import-guarded; the demo and tests run without them.

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-training-lifecycle-platform"
+version = "0.1.0"
+description = "From-scratch ML training and lifecycle platform: validation, training, tracking, registry, drift monitoring (stdlib-only core, optional MLflow/Spark/Airflow/DVC/AWS adapters)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sahith Chowdary Pinnamaneni" }]
+dependencies = []
+
+[project.optional-dependencies]
+mlflow = ["mlflow>=2.0"]
+spark = ["pyspark>=3.5"]
+airflow = ["apache-airflow>=2.8"]
+aws = ["boto3>=1.34"]
+torch = ["torch>=2.0"]
+
+[project.scripts]
+ml-lifecycle = "ml_lifecycle.cli:main"
+
+[tool.setuptools]
+packages = ["ml_lifecycle"]
