@@ -1,7 +1,7 @@
 """Deployment/monitoring helpers: feature drift check + prediction logging.
 
-Drift here is a deliberately simple, explainable check — per-feature mean
-shift in reference-standard-deviation units — suitable as a smoke alarm,
+Drift here is a deliberately simple, explainable check: per-feature mean
+shift in reference-standard-deviation units: suitable as a smoke alarm,
 not a substitute for a full drift suite (PSI/KS, label drift, alerting).
 """
 from __future__ import annotations

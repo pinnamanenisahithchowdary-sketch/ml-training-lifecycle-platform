@@ -10,7 +10,7 @@ tools in that stack: Python, PyTorch, Spark, Airflow, MLflow, DVC, and AWS.
 ## Honest scope
 
 - This is a **portfolio implementation written from scratch** to demonstrate
-  the lifecycle end to end — it is not production infrastructure and makes
+  the lifecycle end to end: it is not production infrastructure and makes
   no claim about scale, throughput, or any employer's systems.
 - The **core runs on the Python standard library alone** (Python ≥ 3.10):
   dataset validation, seeded splits, a genuinely trainable pure-Python
@@ -34,25 +34,25 @@ no employer code or data.
 
 ## Features
 
-- **Reproducible dataset preparation** — CSV loading, synthetic generator,
+- **Reproducible dataset preparation**: CSV loading, synthetic generator,
   stratified train/val/test split with a fixed seed, and a SHA-256 dataset
   fingerprint recorded with every run and model version.
-- **Validation** — schema/width checks, null/NaN/inf detection, per-feature
+- **Validation**: schema/width checks, null/NaN/inf detection, per-feature
   range checks, label checks, class-balance warnings.
-- **Training support** — full-batch gradient-descent logistic regression
+- **Training support**: full-batch gradient-descent logistic regression
   with feature standardisation and L2; the same fit/predict/serialise
   contract a PyTorch trainer would implement behind an adapter.
-- **Experiment tracking** — tracker interface with a local JSON tracker by
+- **Experiment tracking**: tracker interface with a local JSON tracker by
   default and an optional MLflow adapter (`MLflowTracker`).
-- **Model versioning** — local directory registry with immutable versions,
+- **Model versioning**: local directory registry with immutable versions,
   metadata (metrics, params, dataset fingerprint, run id), and stage
   promotion across `dev` → `staging` → `production`.
-- **Evaluation** — accuracy, precision, recall, F1, confusion matrix on
+- **Evaluation**: accuracy, precision, recall, F1, confusion matrix on
   validation and test splits.
-- **Deployment & monitoring helpers** — stage-based model loading,
+- **Deployment & monitoring helpers**: stage-based model loading,
   append-only JSONL prediction logging, and a feature-drift check
   (mean shift in reference-standard-deviation units).
-- **Scalable backend execution (interfaces/examples)** — pipeline logic is
+- **Scalable backend execution (interfaces/examples)**: pipeline logic is
   a plain callable (`run_training`) an Airflow task or job worker can run;
   example Airflow DAG, Spark data-prep stage, DVC pipeline, and an S3
   storage adapter with a local-filesystem fallback are included.
@@ -80,7 +80,7 @@ flowchart LR
 
 | Layer | Core (runs today) | Optional integration |
 |---|---|---|
-| Language | Python 3.10+ stdlib | — |
+| Language | Python 3.10+ stdlib | - |
 | Training | Pure-Python logistic regression | PyTorch (same contract, adapter) |
 | Data prep | CSV + validation + fingerprint | Spark example (`examples/`) |
 | Orchestration | CLI / plain callables | Airflow DAG example (`dags/`) |
@@ -121,7 +121,7 @@ python3 -m unittest discover -s tests -v
 
 The demo validates, splits, trains, evaluates, tracks, registers v1,
 promotes it to `staging`, logs sample predictions, and runs a drift check
-against a deliberately shifted synthetic batch — printing a JSON summary.
+against a deliberately shifted synthetic batch: printing a JSON summary.
 Artifacts land under `.ml_lifecycle/` (registry, tracking, prediction log).
 
 Optional integrations:
@@ -154,7 +154,7 @@ accept `--tracker local|mlflow`. Configuration can also come from
 - The pure-Python model is for demonstrating the lifecycle; it is not a
   substitute for PyTorch/scikit-learn at real data scale, and there is no
   GPU, distributed training, or hyperparameter search.
-- Drift detection is a simple mean-shift smoke alarm — no PSI/KS tests,
+- Drift detection is a simple mean-shift smoke alarm: no PSI/KS tests,
   label/concept drift, alerting, or dashboards.
 - The local registry/tracker are single-machine JSON/filesystem stores:
   no locking, auth, or multi-user concurrency. MLflow/S3 adapters cover
